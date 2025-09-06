@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <sdk/os/file.h>
+#include <sys/_types.h>
 
 /*
  * Fill this section in with some information about your app.
@@ -61,7 +62,8 @@ void drawHud(bool show_pen_thickness) {
   int pen_slider_bar_x = floor_to_int(316.00 / (30 - 1) * (pen_thickness - 1));
   for (int i = 500; i <= 528; i++) {
     for (int j = 0; j < 4; j++) {
-      setPixel(pen_slider_bar_x + j, i, RGB_TO_RGB565(0, 0, 0));
+      unsigned int x = fmax(0, pen_slider_bar_x + j);
+      setPixel(x, i, RGB_TO_RGB565(0, 0, 0));
     }
   }
 
@@ -114,8 +116,8 @@ int main() {
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             if (x * x + y * y <= radius * radius) {
-              int the_x = event.data.touch_single.p1_x + x;
-              int the_y = event.data.touch_single.p1_y + y;
+              unsigned int the_x = fmax(0, event.data.touch_single.p1_x + x);
+              unsigned int the_y = fmax(0, event.data.touch_single.p1_y + y);
 
               setPixel(the_x, the_y, active_colour);
             }
@@ -148,8 +150,12 @@ int main() {
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             if (x * x + y * y <= radius * radius) {
-              line(old_p1_x + x, old_p1_y + y, event.data.touch_single.p1_x + x,
-                   event.data.touch_single.p1_y + y, active_colour);
+              unsigned int x_from = fmax(0, old_p1_x + x);
+              unsigned int y_from = fmax(0, old_p1_y + y);
+              unsigned int x_to = fmax(0, event.data.touch_single.p1_x + x);
+              unsigned int y_to = fmax(0, event.data.touch_single.p1_y + y);
+
+              line(x_from, y_from, x_to, y_to, active_colour);
             }
           }
         }
