@@ -116,8 +116,8 @@ int main() {
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             if (x * x + y * y <= radius * radius) {
-              unsigned int the_x = std::max(0, event.data.touch_single.p1_x + x);
-              unsigned int the_y = std::max(0, event.data.touch_single.p1_y + y);
+              unsigned int the_x = std::max(0, static_cast<int>(event.data.touch_single.p1_x + x));
+              unsigned int the_y = std::max(0, static_cast<int>(event.data.touch_single.p1_y + y));
 
               setPixel(the_x, the_y, active_colour);
             }
@@ -152,9 +152,9 @@ int main() {
             if (x * x + y * y <= radius * radius) {
               unsigned int x_from = std::max(0, old_p1_x + x);
               unsigned int y_from = std::max(0, old_p1_y + y);
-              unsigned int x_to = std::max(0, event.data.touch_single.p1_x + x);
-              unsigned int y_to = std::max(0, event.data.touch_single.p1_y + y);
-
+              unsigned int x_to = std::max(0, static_cast<int>(event.data.touch_single.p1_x + x));
+              unsigned int y_to = std::max(0, static_cast<int>(event.data.touch_single.p1_y + y));
+              
               line(x_from, y_from, x_to, y_to, active_colour);
             }
           }
