@@ -62,7 +62,7 @@ void drawHud(bool show_pen_thickness) {
   int pen_slider_bar_x = floor_to_int(316.00 / (30 - 1) * (pen_thickness - 1));
   for (int i = 500; i <= 528; i++) {
     for (int j = 0; j < 4; j++) {
-      unsigned int x = fmax(0, pen_slider_bar_x + j);
+      unsigned int x = std::max(0, pen_slider_bar_x + j);
       setPixel(x, i, RGB_TO_RGB565(0, 0, 0));
     }
   }
@@ -116,8 +116,8 @@ int main() {
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             if (x * x + y * y <= radius * radius) {
-              unsigned int the_x = fmax(0, event.data.touch_single.p1_x + x);
-              unsigned int the_y = fmax(0, event.data.touch_single.p1_y + y);
+              unsigned int the_x = std::max(0, event.data.touch_single.p1_x + x);
+              unsigned int the_y = std::max(0, event.data.touch_single.p1_y + y);
 
               setPixel(the_x, the_y, active_colour);
             }
@@ -150,10 +150,10 @@ int main() {
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             if (x * x + y * y <= radius * radius) {
-              unsigned int x_from = fmax(0, old_p1_x + x);
-              unsigned int y_from = fmax(0, old_p1_y + y);
-              unsigned int x_to = fmax(0, event.data.touch_single.p1_x + x);
-              unsigned int y_to = fmax(0, event.data.touch_single.p1_y + y);
+              unsigned int x_from = std::max(0, old_p1_x + x);
+              unsigned int y_from = std::max(0, old_p1_y + y);
+              unsigned int x_to = std::max(0, event.data.touch_single.p1_x + x);
+              unsigned int y_to = std::max(0, event.data.touch_single.p1_y + y);
 
               line(x_from, y_from, x_to, y_to, active_colour);
             }
